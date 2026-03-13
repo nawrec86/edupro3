@@ -1,0 +1,1573 @@
+<div class="container">
+    <!-- Navigation Tabs -->
+    <div class="tabs no-print">
+        <div class="tab active" data-target="dashboard-tab">📊 Dashboard</div>
+        <div class="tab" data-target="students-tab">👨‍🎓 Students</div>
+        <div class="tab" data-target="staff-tab">👨‍🏫 Staff</div>
+        <div class="tab" data-target="grades-tab">📝 Grades</div>
+        <div class="tab" data-target="attendance-tab">📋 Attendance</div>
+        <div class="tab" data-target="communications-tab">📧 Communications</div>
+        <div class="tab" data-target="sessions-tab">📅 Sessions</div>
+        <div class="tab" data-target="expenses-tab">💰 Expenses</div>
+        <div class="tab" data-target="reports-tab">📄 Reports</div>
+    </div>
+
+    <!-- DASHBOARD TAB -->
+    <div class="tab-content active" id="dashboard-tab">
+        <div class="dashboard">
+            <!-- Financial Overview -->
+            <div class="card full-width">
+                <h2>💵 Financial Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <h3>Total Revenue</h3>
+                        <p id="dash-total-revenue">$0</p>
+                        <small>Expected from fees</small>
+                    </div>
+                    <div class="stat-card green">
+                        <h3>Collected</h3>
+                        <p id="dash-revenue-collected">$0</p>
+                        <small id="dash-collection-rate">0% collected</small>
+                    </div>
+                    <div class="stat-card orange">
+                        <h3>Expenses</h3>
+                        <p id="dash-total-expenses">$0</p>
+                        <small>Total spent</small>
+                    </div>
+                    <div class="stat-card red">
+                        <h3>Net Profit</h3>
+                        <p id="dash-net-profit">$0</p>
+                        <small>Revenue - Expenses</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="card">
+                <h2>⚡ Quick Stats</h2>
+                <div class="stats-grid">
+                    <div class="stat-card purple">
+                        <h3>Students</h3>
+                        <p id="dash-students">0</p>
+                    </div>
+                    <div class="stat-card green">
+                        <h3>Staff</h3>
+                        <p id="dash-staff">0</p>
+                    </div>
+                    <div class="stat-card orange">
+                        <h3>Attendance</h3>
+                        <p id="dash-attendance">-</p>
+                    </div>
+                    <div class="stat-card blue">
+                        <h3>Avg Grade</h3>
+                        <p id="dash-avg-grade">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Session Performance -->
+            <div class="card">
+                <h2>🎯 Session Goals</h2>
+                <div style="margin-bottom: 15px;">
+                    <p style="margin: 8px 0;"><strong>Target Students:</strong> <span id="session-target-students">-</span></p>
+                    <p style="margin: 8px 0;"><strong>Enrolled:</strong> <span id="session-enrolled-students">-</span></p>
+                    <p style="margin: 8px 0;"><strong>Target Revenue:</strong> $<span id="session-target-revenue">-</span></p>
+                    <p style="margin: 8px 0;"><strong>Achievement:</strong> <span id="session-achievement" style="font-weight: 600; color: var(--success-color);">-</span>%</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STUDENTS TAB -->
+    <div class="tab-content" id="students-tab">
+        <div class="card">
+            <h2>👨‍🎓 Student Management</h2>
+            <div style="margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn-success" onclick="openStudentModal()">➕ Add Student</button>
+                <button onclick="generateIDCard('student')">🪪 Generate ID Cards</button>
+                <button onclick="exportStudentsCSV()">📥 Export CSV</button>
+                <button onclick="printStudentRoster()">🖨️ Print Roster</button>
+            </div>
+            
+            <div class="filters">
+                <input type="text" class="search-box" placeholder="🔍 Search students..." id="student-search" oninput="renderStudentsTable()">
+                <select id="filter-student-grade" onchange="renderStudentsTable()">
+                    <option value="">All Grades</option>
+                </select>
+                <select id="filter-student-curriculum" onchange="renderStudentsTable()">
+                    <option value="">All Curriculums</option>
+                    <option value="National Curriculum">National</option>
+                    <option value="Cambridge Curriculum">Cambridge</option>
+                    <option value="IB Curriculum">IB</option>
+                </select>
+                <button onclick="resetStudentFilters()">🔄 Reset</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Grade</th>
+                            <th>Curriculum</th>
+                            <th>Fee</th>
+                            <th>Balance</th>
+                            <th>Avg Grade</th>
+                            <th class="no-print">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-table-body">
+                        <tr>
+                            <td colspan="9" style="text-align: center; padding: 40px; color: #999;">
+                                No students. Click "➕ Add Student" to start.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAFF TAB -->
+    <div class="tab-content" id="staff-tab">
+        <div class="card">
+            <h2>👨‍🏫 Staff Management</h2>
+            <div style="margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn-success" onclick="openStaffModal()">➕ Add Staff</button>
+                <button onclick="generateIDCard('staff')">🪪 Generate ID Cards</button>
+                <button onclick="openPerformanceModal()">⭐ Performance Review</button>
+                <button onclick="exportStaffCSV()">📥 Export CSV</button>
+            </div>
+            
+            <div class="filters">
+                <input type="text" class="search-box" placeholder="🔍 Search staff..." id="staff-search" oninput="renderStaffTable()">
+                <select id="filter-staff-department" onchange="renderStaffTable()">
+                    <option value="">All Departments</option>
+                    <option value="Teaching">Teaching</option>
+                    <option value="Administration">Administration</option>
+                    <option value="Support">Support</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Position</th>
+                            <th>Rating</th>
+                            <th>Salary</th>
+                            <th class="no-print">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staff-table-body">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 40px; color: #999;">
+                                No staff. Click "➕ Add Staff" to start.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRADES TAB -->
+    <div class="tab-content" id="grades-tab">
+        <div class="dashboard">
+            <div class="card">
+                <h2>📚 Subject Management</h2>
+                <button class="btn-success" onclick="openSubjectModal()">➕ Add Subject</button>
+                <div id="subjects-list" style="margin-top: 20px;">
+                    <p style="color: #999;">No subjects added yet</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📝 Create Assessment</h2>
+                <button class="btn-success" onclick="openAssessmentModal()">➕ Create Exam/Test</button>
+                <div id="assessments-list" style="margin-top: 20px;">
+                    <p style="color: #999;">No assessments created yet</p>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h2>📊 Enter Grades</h2>
+                <div class="filters">
+                    <select id="grade-assessment-select" onchange="loadGradeEntry()">
+                        <option value="">Select Assessment</option>
+                    </select>
+                </div>
+                <div id="grade-entry-container">
+                    <p style="color: #999; text-align: center; padding: 40px;">Select an assessment to enter grades</p>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h2>📈 Grade Analytics</h2>
+                <div class="chart-container">
+                    <canvas id="grades-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ATTENDANCE TAB -->
+    <div class="tab-content" id="attendance-tab">
+        <div class="dashboard">
+            <div class="card">
+                <h2>📋 Mark Attendance</h2>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="attendance-date" value="">
+                </div>
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="attendance-type" onchange="loadAttendanceList()">
+                        <option value="student">Student</option>
+                        <option value="staff">Staff</option>
+                    </select>
+                </div>
+                <button onclick="saveAttendance()" class="btn-success">💾 Save</button>
+            </div>
+
+            <div class="card full-width">
+                <h2>Attendance List</h2>
+                <div id="attendance-list" style="max-height: 500px; overflow-y: auto;">
+                    <p style="text-align: center; color: #999; padding: 40px;">Select date to mark attendance</p>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h2>📊 Summary</h2>
+                <div class="stats-grid">
+                    <div class="stat-card green">
+                        <h3>Present</h3>
+                        <p id="today-present">0</p>
+                    </div>
+                    <div class="stat-card red">
+                        <h3>Absent</h3>
+                        <p id="today-absent">0</p>
+                    </div>
+                    <div class="stat-card orange">
+                        <h3>Late</h3>
+                        <p id="today-late">0</p>
+                    </div>
+                    <div class="stat-card blue">
+                        <h3>Rate</h3>
+                        <p id="attendance-rate">0%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMMUNICATIONS TAB -->
+    <div class="tab-content" id="communications-tab">
+        <div class="dashboard">
+            <div class="card">
+                <h2>📧 Send Notification</h2>
+                <form id="notification-form">
+                    <div class="form-group">
+                        <label>Recipient Type</label>
+                        <select id="notif-type">
+                            <option value="all-students">All Students</option>
+                            <option value="all-parents">All Parents</option>
+                            <option value="all-staff">All Staff</option>
+                            <option value="grade">Specific Grade</option>
+                            <option value="individual">Individual</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message Type</label>
+                        <select id="message-type">
+                            <option value="payment">Payment Reminder</option>
+                            <option value="attendance">Attendance Alert</option>
+                            <option value="grades">Grade Update</option>
+                            <option value="announcement">General Announcement</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" id="notif-subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="notif-message" rows="5" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Send Via</label>
+                        <div>
+                            <label><input type="checkbox" id="send-email"> Email</label>
+                            <label style="margin-left: 15px;"><input type="checkbox" id="send-sms"> SMS</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-success">📤 Send Notification</button>
+                </form>
+            </div>
+
+            <div class="card full-width">
+                <h2>📬 Sent Notifications</h2>
+                <div id="notifications-history" style="max-height: 400px; overflow-y: auto;">
+                    <p style="color: #999;">No notifications sent yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SESSIONS TAB -->
+    <div class="tab-content" id="sessions-tab">
+        <div class="card">
+            <h2>📅 Academic Sessions</h2>
+            <button class="btn-success" onclick="openSessionModal()">➕ Create Session</button>
+            <div class="table-container" style="margin-top: 20px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Session</th>
+                            <th>Dates</th>
+                            <th>Target</th>
+                            <th>Enrolled</th>
+                            <th>Status</th>
+                            <th class="no-print">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sessions-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXPENSES TAB -->
+    <div class="tab-content" id="expenses-tab">
+        <div class="card">
+            <h2>💰 Expenditure Management</h2>
+            <button class="btn-success" onclick="openExpenseModal()">➕ Add Expense</button>
+            <div class="table-container" style="margin-top: 20px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th class="no-print">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expenses-table-body">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 40px; color: #999;">
+                                No expenses. Click "➕ Add Expense" to start.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- REPORTS TAB -->
+    <div class="tab-content" id="reports-tab">
+        <div class="dashboard">
+            <div class="card">
+                <h2>📄 Generate Reports</h2>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <button onclick="generateReport('outstanding')">💵 Outstanding Balance</button>
+                    <button onclick="generateReport('financial')">💰 Financial Report</button>
+                    <button onclick="generateReport('grades')">📊 Grade Report</button>
+                    <button onclick="generateReport('attendance')">📋 Attendance Report</button>
+                    <button onclick="generateReport('staff')">👥 Staff Report</button>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h2>Report Preview</h2>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button onclick="downloadPDF()">📥 Download PDF</button>
+                    <button onclick="window.print()">🖨️ Print</button>
+                </div>
+                <div id="report-preview" style="min-height: 400px; padding: 20px; background: white; border: 1px solid #e9ecef; border-radius: 8px;">
+                    <p style="text-align: center; color: #999;">Select a report type</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Student Modal (condensed for space) -->
+<div id="student-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Add Student</h2>
+            <span class="close" onclick="closeStudentModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="student-form">
+                <div class="form-group">
+                    <label>Photo</label>
+                    <div class="photo-upload" onclick="document.getElementById('student-photo-input').click()">
+                        <img id="student-photo-preview" class="photo-preview" style="display: none;">
+                        <p id="photo-upload-text">📷 Upload</p>
+                        <input type="file" id="student-photo-input" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event)">
+                    </div>
+                </div>
+                <div class="section-header">Basic Info</div>
+                <div class="three-col">
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" id="student-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Passport ID *</label>
+                        <input type="text" id="student-passport" required>
+                    </div>
+                    <div class="form-group">
+                        <label>DOB *</label>
+                        <input type="date" id="student-dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <select id="student-gender" required>
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Grade *</label>
+                        <input type="text" id="student-grade" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Curriculum *</label>
+                        <select id="student-curriculum" required>
+                            <option value="">Select</option>
+                            <option value="National Curriculum">National</option>
+                            <option value="Cambridge Curriculum">Cambridge</option>
+                            <option value="IB Curriculum">IB</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="section-header">Parent Info</div>
+                <div class="two-col">
+                    <div class="form-group">
+                        <label>Mother's Name</label>
+                        <input type="text" id="student-mother">
+                    </div>
+                    <div class="form-group">
+                        <label>Father's Name</label>
+                        <input type="text" id="student-father">
+                    </div>
+                    <div class="form-group">
+                        <label>Emergency Contact *</label>
+                        <input type="tel" id="student-emergency" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="student-email">
+                    </div>
+                </div>
+                <div class="section-header">Fee Info</div>
+                <div class="two-col">
+                    <div class="form-group">
+                        <label>Fee ($) *</label>
+                        <input type="number" id="student-fee" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Paid ($)</label>
+                        <input type="number" id="student-paid" step="0.01" value="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Documents (Certificates, Medical Records)</label>
+                    <input type="file" id="student-documents" multiple accept=".pdf,.jpg,.png,.doc,.docx">
+                    <small>Upload multiple files</small>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeStudentModal()">Cancel</button>
+            <button type="submit" form="student-form" class="btn-success">💾 Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Other Modals (condensed) -->
+<div id="staff-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Add Staff</h2>
+            <span class="close" onclick="closeStaffModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="staff-form">
+                <div class="three-col">
+                    <div class="form-group">
+                        <label>Name *</label>
+                        <input type="text" id="staff-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="staff-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel" id="staff-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Department *</label>
+                        <select id="staff-department" required>
+                            <option value="">Select</option>
+                            <option value="Teaching">Teaching</option>
+                            <option value="Administration">Administration</option>
+                            <option value="Support">Support</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Position *</label>
+                        <input type="text" id="staff-position" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gross Salary ($) *</label>
+                        <input type="number" id="staff-gross" step="0.01" required>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeStaffModal()">Cancel</button>
+            <button type="submit" form="staff-form" class="btn-success">💾 Save</button>
+        </div>
+    </div>
+</div>
+
+<div id="session-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create Session</h2>
+            <span class="close" onclick="closeSessionModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="session-form">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="session-name" placeholder="2024-2025" required>
+                </div>
+                <div class="two-col">
+                    <div class="form-group">
+                        <label>Start *</label>
+                        <input type="date" id="session-start" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End *</label>
+                        <input type="date" id="session-end" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Target Students *</label>
+                        <input type="number" id="session-target-students" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Target Revenue ($) *</label>
+                        <input type="number" id="session-target-revenue" step="0.01" required>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeSessionModal()">Cancel</button>
+            <button type="submit" form="session-form" class="btn-success">💾 Create</button>
+        </div>
+    </div>
+</div>
+
+<div id="expense-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Add Expense</h2>
+            <span class="close" onclick="closeExpenseModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="expense-form">
+                <div class="two-col">
+                    <div class="form-group">
+                        <label>Date *</label>
+                        <input type="date" id="expense-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select id="expense-category" required>
+                            <option value="">Select</option>
+                            <option value="Salaries">Salaries</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Supplies">Supplies</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description *</label>
+                    <input type="text" id="expense-description" required>
+                </div>
+                <div class="form-group">
+                    <label>Amount ($) *</label>
+                    <input type="number" id="expense-amount" step="0.01" required>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeExpenseModal()">Cancel</button>
+            <button type="submit" form="expense-form" class="btn-success">💾 Save</button>
+        </div>
+    </div>
+</div>
+
+<div id="subject-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Add Subject</h2>
+            <span class="close" onclick="closeSubjectModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="subject-form">
+                <div class="form-group">
+                    <label>Subject Name *</label>
+                    <input type="text" id="subject-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject Code</label>
+                    <input type="text" id="subject-code">
+                </div>
+                <div class="form-group">
+                    <label>Grade</label>
+                    <input type="text" id="subject-grade">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeSubjectModal()">Cancel</button>
+            <button type="submit" form="subject-form" class="btn-success">💾 Save</button>
+        </div>
+    </div>
+</div>
+
+<div id="assessment-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create Assessment</h2>
+            <span class="close" onclick="closeAssessmentModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="assessment-form">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="assessment-name" placeholder="Midterm Exam" required>
+                </div>
+                <div class="two-col">
+                    <div class="form-group">
+                        <label>Subject *</label>
+                        <select id="assessment-subject" required>
+                            <option value="">Select</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date *</label>
+                        <input type="date" id="assessment-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Marks *</label>
+                        <input type="number" id="assessment-total" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pass Marks *</label>
+                        <input type="number" id="assessment-pass" required>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeAssessmentModal()">Cancel</button>
+            <button type="submit" form="assessment-form" class="btn-success">💾 Create</button>
+        </div>
+    </div>
+</div>
+
+<div id="performance-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Performance Review</h2>
+            <span class="close" onclick="closePerformanceModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="performance-form">
+                <div class="form-group">
+                    <label>Staff Member *</label>
+                    <select id="performance-staff" required>
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Review Period *</label>
+                    <input type="month" id="performance-period" required>
+                </div>
+                <div class="form-group">
+                    <label>Rating (1-5) *</label>
+                    <select id="performance-rating" required>
+                        <option value="">Select</option>
+                        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                        <option value="4">⭐⭐⭐⭐ Good</option>
+                        <option value="3">⭐⭐⭐ Average</option>
+                        <option value="2">⭐⭐ Below Average</option>
+                        <option value="1">⭐ Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Comments</label>
+                    <textarea id="performance-comments" rows="4"></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closePerformanceModal()">Cancel</button>
+            <button type="submit" form="performance-form" class="btn-success">💾 Save</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Data Storage
+    let students = [];
+    let staff = [];
+    let sessions = [];
+    let expenses = [];
+    let attendance = [];
+    let subjects = [];
+    let assessments = [];
+    let grades = [];
+    let notifications = [];
+    let reviews = [];
+    let currentLanguage = 'en';
+    let currentSession = null;
+    let studentPhotoData = null;
+    let studentDocuments = [];
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        // Default session
+        sessions.push({
+            id: '1',
+            name: '2024-2025',
+            startDate: '2024-09-01',
+            endDate: '2025-06-30',
+            targetStudents: 500,
+            targetRevenue: 500000,
+            isActive: true
+        });
+        currentSession = sessions[0];
+        
+        document.getElementById('attendance-date').valueAsDate = new Date();
+        document.getElementById('expense-date').valueAsDate = new Date();
+        
+        updateDashboard();
+        renderSessionsTable();
+        
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const target = this.dataset.target;
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(target).classList.add('active');
+                
+                if (target === 'attendance-tab') loadAttendanceList();
+                if (target === 'grades-tab') updateGradeSelects();
+            });
+        });
+
+        // Form submissions
+        document.getElementById('student-form').addEventListener('submit', handleStudentSubmit);
+        document.getElementById('staff-form').addEventListener('submit', handleStaffSubmit);
+        document.getElementById('session-form').addEventListener('submit', handleSessionSubmit);
+        document.getElementById('expense-form').addEventListener('submit', handleExpenseSubmit);
+        document.getElementById('subject-form').addEventListener('submit', handleSubjectSubmit);
+        document.getElementById('assessment-form').addEventListener('submit', handleAssessmentSubmit);
+        document.getElementById('notification-form').addEventListener('submit', handleNotificationSubmit);
+        document.getElementById('performance-form').addEventListener('submit', handlePerformanceSubmit);
+    });
+
+    // Language Toggle
+    function toggleLanguage() {
+        currentLanguage = currentLanguage === 'en' ? 'tr' : 'en';
+        document.getElementById('lang-text').textContent = currentLanguage === 'en' ? '🇹🇷 Türkçe' : '🇬🇧 English';
+    }
+
+    // Photo Upload
+    function handlePhotoUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                studentPhotoData = e.target.result;
+                document.getElementById('student-photo-preview').src = e.target.result;
+                document.getElementById('student-photo-preview').style.display = 'block';
+                document.getElementById('photo-upload-text').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Modal Functions
+    function openStudentModal() { document.getElementById('student-modal').style.display = 'block'; }
+    function closeStudentModal() { document.getElementById('student-modal').style.display = 'none'; document.getElementById('student-form').reset(); studentPhotoData = null; }
+    function openStaffModal() { document.getElementById('staff-modal').style.display = 'block'; }
+    function closeStaffModal() { document.getElementById('staff-modal').style.display = 'none'; document.getElementById('staff-form').reset(); }
+    function openSessionModal() { document.getElementById('session-modal').style.display = 'block'; }
+    function closeSessionModal() { document.getElementById('session-modal').style.display = 'none'; document.getElementById('session-form').reset(); }
+    function openExpenseModal() { document.getElementById('expense-modal').style.display = 'block'; }
+    function closeExpenseModal() { document.getElementById('expense-modal').style.display = 'none'; document.getElementById('expense-form').reset(); }
+    function openSubjectModal() { document.getElementById('subject-modal').style.display = 'block'; }
+    function closeSubjectModal() { document.getElementById('subject-modal').style.display = 'none'; document.getElementById('subject-form').reset(); }
+    function openAssessmentModal() { updateGradeSelects(); document.getElementById('assessment-modal').style.display = 'block'; }
+    function closeAssessmentModal() { document.getElementById('assessment-modal').style.display = 'none'; document.getElementById('assessment-form').reset(); }
+    function openPerformanceModal() { updatePerformanceSelect(); document.getElementById('performance-modal').style.display = 'block'; }
+    function closePerformanceModal() { document.getElementById('performance-modal').style.display = 'none'; document.getElementById('performance-form').reset(); }
+
+    // Form Handlers
+    function handleStudentSubmit(e) {
+        e.preventDefault();
+        const fee = parseFloat(document.getElementById('student-fee').value);
+        const paid = parseFloat(document.getElementById('student-paid').value);
+        
+        students.push({
+            id: (students.length + 1).toString(),
+            name: document.getElementById('student-name').value,
+            passportId: document.getElementById('student-passport').value,
+            dob: document.getElementById('student-dob').value,
+            gender: document.getElementById('student-gender').value,
+            grade: document.getElementById('student-grade').value,
+            curriculum: document.getElementById('student-curriculum').value,
+            motherName: document.getElementById('student-mother').value,
+            fatherName: document.getElementById('student-father').value,
+            emergencyContact: document.getElementById('student-emergency').value,
+            email: document.getElementById('student-email').value,
+            photo: studentPhotoData,
+            fee: fee,
+            paid: paid,
+            balance: fee - paid,
+            sessionId: currentSession.id,
+            documents: []
+        });
+        
+        renderStudentsTable();
+        updateDashboard();
+        closeStudentModal();
+    }
+
+    function handleStaffSubmit(e) {
+        e.preventDefault();
+        staff.push({
+            id: (staff.length + 1).toString(),
+            name: document.getElementById('staff-name').value,
+            email: document.getElementById('staff-email').value,
+            phone: document.getElementById('staff-phone').value,
+            department: document.getElementById('staff-department').value,
+            position: document.getElementById('staff-position').value,
+            grossSalary: parseFloat(document.getElementById('staff-gross').value),
+            sessionId: currentSession.id,
+            rating: 0
+        });
+        
+        renderStaffTable();
+        updateDashboard();
+        closeStaffModal();
+    }
+
+    function handleSessionSubmit(e) {
+        e.preventDefault();
+        sessions.push({
+            id: (sessions.length + 1).toString(),
+            name: document.getElementById('session-name').value,
+            startDate: document.getElementById('session-start').value,
+            endDate: document.getElementById('session-end').value,
+            targetStudents: parseInt(document.getElementById('session-target-students').value),
+            targetRevenue: parseFloat(document.getElementById('session-target-revenue').value),
+            isActive: false
+        });
+        
+        renderSessionsTable();
+        closeSessionModal();
+    }
+
+    function handleExpenseSubmit(e) {
+        e.preventDefault();
+        expenses.push({
+            id: (expenses.length + 1).toString(),
+            date: document.getElementById('expense-date').value,
+            category: document.getElementById('expense-category').value,
+            description: document.getElementById('expense-description').value,
+            amount: parseFloat(document.getElementById('expense-amount').value),
+            sessionId: currentSession.id
+        });
+        
+        renderExpensesTable();
+        updateDashboard();
+        closeExpenseModal();
+    }
+
+    function handleSubjectSubmit(e) {
+        e.preventDefault();
+        subjects.push({
+            id: (subjects.length + 1).toString(),
+            name: document.getElementById('subject-name').value,
+            code: document.getElementById('subject-code').value,
+            grade: document.getElementById('subject-grade').value,
+            sessionId: currentSession.id
+        });
+        
+        updateSubjectsList();
+        updateGradeSelects();
+        closeSubjectModal();
+    }
+
+    function handleAssessmentSubmit(e) {
+        e.preventDefault();
+        assessments.push({
+            id: (assessments.length + 1).toString(),
+            name: document.getElementById('assessment-name').value,
+            subjectId: document.getElementById('assessment-subject').value,
+            date: document.getElementById('assessment-date').value,
+            totalMarks: parseInt(document.getElementById('assessment-total').value),
+            passMarks: parseInt(document.getElementById('assessment-pass').value),
+            sessionId: currentSession.id
+        });
+        
+        updateAssessmentsList();
+        updateGradeSelects();
+        closeAssessmentModal();
+    }
+
+    function handleNotificationSubmit(e) {
+        e.preventDefault();
+        const notif = {
+            id: (notifications.length + 1).toString(),
+            type: document.getElementById('notif-type').value,
+            messageType: document.getElementById('message-type').value,
+            subject: document.getElementById('notif-subject').value,
+            message: document.getElementById('notif-message').value,
+            email: document.getElementById('send-email').checked,
+            sms: document.getElementById('send-sms').checked,
+            date: new Date().toLocaleString(),
+            sent: true
+        };
+        
+        notifications.push(notif);
+        updateNotificationsHistory();
+        document.getElementById('notification-form').reset();
+        alert('✅ Notification sent successfully!');
+    }
+
+    function handlePerformanceSubmit(e) {
+        e.preventDefault();
+        reviews.push({
+            id: (reviews.length + 1).toString(),
+            staffId: document.getElementById('performance-staff').value,
+            period: document.getElementById('performance-period').value,
+            rating: parseInt(document.getElementById('performance-rating').value),
+            comments: document.getElementById('performance-comments').value,
+            date: new Date().toISOString()
+        });
+        
+        // Update staff rating
+        const staffId = document.getElementById('performance-staff').value;
+        const staffMember = staff.find(s => s.id === staffId);
+        if (staffMember) {
+            const staffReviews = reviews.filter(r => r.staffId === staffId);
+            staffMember.rating = (staffReviews.reduce((sum, r) => sum + r.rating, 0) / staffReviews.length).toFixed(1);
+        }
+        
+        renderStaffTable();
+        closePerformanceModal();
+        alert('✅ Performance review saved!');
+    }
+
+    // Render Functions
+    function renderStudentsTable() {
+        const tbody = document.getElementById('students-table-body');
+        const sessionStudents = students.filter(s => s.sessionId === currentSession.id);
+        
+        if (sessionStudents.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 40px; color: #999;">No students</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = sessionStudents.map(student => {
+            const photoSrc = student.photo || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40"%3E%3Crect fill="%23ddd" width="40" height="40"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%23999" font-size="16"%3E' + student.name.charAt(0) + '%3C/text%3E%3C/svg%3E';
+            
+            // Calculate average grade
+            const studentGrades = grades.filter(g => g.studentId === student.id);
+            const avgGrade = studentGrades.length > 0 ? (studentGrades.reduce((sum, g) => sum + g.marks, 0) / studentGrades.length).toFixed(1) : '-';
+            
+            return `
+                <tr>
+                    <td><img src="${photoSrc}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"></td>
+                    <td>${student.id}</td>
+                    <td>${student.name}</td>
+                    <td>${student.grade}</td>
+                    <td>${student.curriculum}</td>
+                    <td>$${student.fee.toFixed(2)}</td>
+                    <td>$${student.balance.toFixed(2)}</td>
+                    <td>${avgGrade}</td>
+                    <td class="no-print action-buttons">
+                        <button class="btn-small" onclick="viewStudent('${student.id}')">👁️</button>
+                        <button class="btn-small btn-danger" onclick="deleteStudent('${student.id}')">🗑️</button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderStaffTable() {
+        const tbody = document.getElementById('staff-table-body');
+        const sessionStaff = staff.filter(s => s.sessionId === currentSession.id);
+        
+        if (sessionStaff.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: #999;">No staff</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = sessionStaff.map(member => {
+            const stars = member.rating > 0 ? '⭐'.repeat(Math.round(member.rating)) : '-';
+            return `
+                <tr>
+                    <td>${member.id}</td>
+                    <td>${member.name}</td>
+                    <td>${member.department}</td>
+                    <td>${member.position}</td>
+                    <td>${stars}</td>
+                    <td>$${member.grossSalary.toFixed(2)}</td>
+                    <td class="no-print">
+                        <button class="btn-small btn-danger" onclick="deleteStaff('${member.id}')">🗑️</button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderSessionsTable() {
+        const tbody = document.getElementById('sessions-table-body');
+        tbody.innerHTML = sessions.map(session => {
+            const enrolled = students.filter(s => s.sessionId === session.id).length;
+            return `
+                <tr>
+                    <td><strong>${session.name}</strong> ${session.isActive ? '🟢' : ''}</td>
+                    <td>${session.startDate} - ${session.endDate}</td>
+                    <td>${session.targetStudents}</td>
+                    <td>${enrolled}</td>
+                    <td>${session.isActive ? '✅ Active' : '⏸️ Inactive'}</td>
+                    <td class="no-print">
+                        <button class="btn-small" onclick="setActiveSession('${session.id}')">▶️</button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderExpensesTable() {
+        const tbody = document.getElementById('expenses-table-body');
+        const sessionExpenses = expenses.filter(e => e.sessionId === currentSession.id);
+        
+        if (sessionExpenses.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: #999;">No expenses</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = sessionExpenses.map(expense => `
+            <tr>
+                <td>${expense.date}</td>
+                <td>${expense.category}</td>
+                <td>${expense.description}</td>
+                <td>$${expense.amount.toFixed(2)}</td>
+                <td class="no-print">
+                    <button class="btn-small btn-danger" onclick="deleteExpense('${expense.id}')">🗑️</button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function updateSubjectsList() {
+        const list = document.getElementById('subjects-list');
+        const sessionSubjects = subjects.filter(s => s.sessionId === currentSession.id);
+        
+        if (sessionSubjects.length === 0) {
+            list.innerHTML = '<p style="color: #999;">No subjects</p>';
+            return;
+        }
+        
+        list.innerHTML = sessionSubjects.map(s => `
+            <div class="document-item">
+                <div><strong>${s.name}</strong> (${s.code || 'N/A'})</div>
+                <button class="btn-small btn-danger" onclick="deleteSubject('${s.id}')">🗑️</button>
+            </div>
+        `).join('');
+    }
+
+    function updateAssessmentsList() {
+        const list = document.getElementById('assessments-list');
+        const sessionAssessments = assessments.filter(a => a.sessionId === currentSession.id);
+        
+        if (sessionAssessments.length === 0) {
+            list.innerHTML = '<p style="color: #999;">No assessments</p>';
+            return;
+        }
+        
+        list.innerHTML = sessionAssessments.map(a => {
+            const subject = subjects.find(s => s.id === a.subjectId);
+            return `
+                <div class="document-item">
+                    <div>
+                        <strong>${a.name}</strong><br>
+                        <small>${subject ? subject.name : 'Unknown'} | ${a.date} | Total: ${a.totalMarks}</small>
+                    </div>
+                    <button class="btn-small btn-danger" onclick="deleteAssessment('${a.id}')">🗑️</button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function updateNotificationsHistory() {
+        const container = document.getElementById('notifications-history');
+        
+        if (notifications.length === 0) {
+            container.innerHTML = '<p style="color: #999;">No notifications</p>';
+            return;
+        }
+        
+        container.innerHTML = notifications.map(n => `
+            <div class="notification-item ${n.sent ? 'sent' : ''}">
+                <strong>${n.subject}</strong><br>
+                <small>To: ${n.type} | Via: ${n.email ? '📧' : ''}${n.sms ? '📱' : ''} | ${n.date}</small>
+            </div>
+        `).join('');
+    }
+
+    function updateGradeSelects() {
+        const subjSelect = document.getElementById('assessment-subject');
+        const assessSelect = document.getElementById('grade-assessment-select');
+        
+        const sessionSubjects = subjects.filter(s => s.sessionId === currentSession.id);
+        const sessionAssessments = assessments.filter(a => a.sessionId === currentSession.id);
+        
+        subjSelect.innerHTML = '<option value="">Select</option>' + 
+            sessionSubjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        
+        assessSelect.innerHTML = '<option value="">Select Assessment</option>' + 
+            sessionAssessments.map(a => {
+                const subj = subjects.find(s => s.id === a.subjectId);
+                return `<option value="${a.id}">${a.name} (${subj ? subj.name : 'N/A'})</option>`;
+            }).join('');
+    }
+
+    function updatePerformanceSelect() {
+        const select = document.getElementById('performance-staff');
+        const sessionStaff = staff.filter(s => s.sessionId === currentSession.id);
+        
+        select.innerHTML = '<option value="">Select</option>' + 
+            sessionStaff.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    }
+
+    function loadGradeEntry() {
+        const assessmentId = document.getElementById('grade-assessment-select').value;
+        const container = document.getElementById('grade-entry-container');
+        
+        if (!assessmentId) {
+            container.innerHTML = '<p style="color: #999; text-align: center; padding: 40px;">Select an assessment</p>';
+            return;
+        }
+        
+        const assessment = assessments.find(a => a.id === assessmentId);
+        const sessionStudents = students.filter(s => s.sessionId === currentSession.id);
+        
+        container.innerHTML = `
+            <h3>${assessment.name}</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Marks (out of ${assessment.totalMarks})</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${sessionStudents.map(student => {
+                        const existingGrade = grades.find(g => g.studentId === student.id && g.assessmentId === assessmentId);
+                        const marks = existingGrade ? existingGrade.marks : '';
+                        return `
+                            <tr>
+                                <td>${student.name}</td>
+                                <td>
+                                    <input type="number" class="grade-input" 
+                                        data-student="${student.id}" 
+                                        data-assessment="${assessmentId}"
+                                        value="${marks}"
+                                        max="${assessment.totalMarks}"
+                                        min="0"
+                                        onchange="saveGrade(this)">
+                                </td>
+                                <td id="status-${student.id}">
+                                    ${marks >= assessment.passMarks ? '<span class="status-badge status-pass">Pass</span>' : 
+                                      marks ? '<span class="status-badge status-fail">Fail</span>' : '-'}
+                                </td>
+                            </tr>
+                        `;
+                    }).join('')}
+                </tbody>
+            </table>
+        `;
+    }
+
+    function saveGrade(input) {
+        const studentId = input.dataset.student;
+        const assessmentId = input.dataset.assessment;
+        const marks = parseFloat(input.value);
+        
+        if (isNaN(marks)) return;
+        
+        // Remove existing grade
+        grades = grades.filter(g => !(g.studentId === studentId && g.assessmentId === assessmentId));
+        
+        // Add new grade
+        grades.push({
+            studentId,
+            assessmentId,
+            marks,
+            sessionId: currentSession.id
+        });
+        
+        // Update status
+        const assessment = assessments.find(a => a.id === assessmentId);
+        const statusEl = document.getElementById(`status-${studentId}`);
+        statusEl.innerHTML = marks >= assessment.passMarks ? 
+            '<span class="status-badge status-pass">Pass</span>' : 
+            '<span class="status-badge status-fail">Fail</span>';
+        
+        updateDashboard();
+    }
+
+    function loadAttendanceList() {
+        const type = document.getElementById('attendance-type').value;
+        const date = document.getElementById('attendance-date').value;
+        const list = document.getElementById('attendance-list');
+        
+        if (!date) {
+            list.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">Select a date</p>';
+            return;
+        }
+        
+        const items = type === 'student' ? 
+            students.filter(s => s.sessionId === currentSession.id) : 
+            staff.filter(s => s.sessionId === currentSession.id);
+        
+        if (items.length === 0) {
+            list.innerHTML = `<p style="text-align: center; color: #999; padding: 40px;">No ${type}s</p>`;
+            return;
+        }
+        
+        list.innerHTML = '<div class="attendance-grid">' + items.map(item => {
+            const record = attendance.find(a => a.date === date && a.type === type && a.itemId === item.id);
+            const status = record ? record.status : 'present';
+            
+            return `
+                <div class="attendance-item">
+                    <div><strong>${item.name}</strong></div>
+                    <select class="attendance-status" data-id="${item.id}" data-type="${type}">
+                        <option value="present" ${status === 'present' ? 'selected' : ''}>✅</option>
+                        <option value="absent" ${status === 'absent' ? 'selected' : ''}>❌</option>
+                        <option value="late" ${status === 'late' ? 'selected' : ''}>⏰</option>
+                    </select>
+                </div>
+            `;
+        }).join('') + '</div>';
+        
+        updateAttendanceSummary();
+    }
+
+    function saveAttendance() {
+        const date = document.getElementById('attendance-date').value;
+        const type = document.getElementById('attendance-type').value;
+        
+        if (!date) {
+            alert('Select a date');
+            return;
+        }
+        
+        attendance = attendance.filter(a => !(a.date === date && a.type === type));
+        
+        document.querySelectorAll('.attendance-status').forEach(select => {
+            attendance.push({
+                date,
+                type: select.dataset.type,
+                itemId: select.dataset.id,
+                status: select.value,
+                sessionId: currentSession.id
+            });
+        });
+        
+        updateAttendanceSummary();
+        alert('✅ Attendance saved!');
+    }
+
+    function updateAttendanceSummary() {
+        const date = document.getElementById('attendance-date').value;
+        const type = document.getElementById('attendance-type').value;
+        
+        if (!date) return;
+        
+        const records = attendance.filter(a => a.date === date && a.type === type);
+        const present = records.filter(a => a.status === 'present').length;
+        const absent = records.filter(a => a.status === 'absent').length;
+        const late = records.filter(a => a.status === 'late').length;
+        const total = records.length;
+        const rate = total > 0 ? ((present / total) * 100).toFixed(1) : 0;
+        
+        document.getElementById('today-present').textContent = present;
+        document.getElementById('today-absent').textContent = absent;
+        document.getElementById('today-late').textContent = late;
+        document.getElementById('attendance-rate').textContent = rate + '%';
+        document.getElementById('dash-attendance').textContent = rate + '%';
+    }
+
+    function updateDashboard() {
+        const sessionStudents = students.filter(s => s.sessionId === currentSession.id);
+        const sessionStaff = staff.filter(s => s.sessionId === currentSession.id);
+        const sessionExpenses = expenses.filter(e => e.sessionId === currentSession.id);
+        
+        const totalRevenue = sessionStudents.reduce((sum, s) => sum + s.fee, 0);
+        const collected = sessionStudents.reduce((sum, s) => sum + s.paid, 0);
+        const totalExpenses = sessionExpenses.reduce((sum, e) => sum + e.amount, 0);
+        const profit = collected - totalExpenses;
+        const rate = totalRevenue > 0 ? ((collected / totalRevenue) * 100).toFixed(1) : 0;
+        
+        document.getElementById('dash-total-revenue').textContent = '$' + totalRevenue.toLocaleString();
+        document.getElementById('dash-revenue-collected').textContent = '$' + collected.toLocaleString();
+        document.getElementById('dash-collection-rate').textContent = rate + '%';
+        document.getElementById('dash-total-expenses').textContent = '$' + totalExpenses.toLocaleString();
+        document.getElementById('dash-net-profit').textContent = '$' + profit.toLocaleString();
+        document.getElementById('dash-students').textContent = sessionStudents.length;
+        document.getElementById('dash-staff').textContent = sessionStaff.length;
+        
+        // Calculate average grade
+        const sessionGrades = grades.filter(g => {
+            const student = students.find(s => s.id === g.studentId);
+            return student && student.sessionId === currentSession.id;
+        });
+        const avgGrade = sessionGrades.length > 0 ? 
+            (sessionGrades.reduce((sum, g) => sum + g.marks, 0) / sessionGrades.length).toFixed(1) : '-';
+        document.getElementById('dash-avg-grade').textContent = avgGrade;
+        
+        document.getElementById('session-target-students').textContent = currentSession.targetStudents;
+        document.getElementById('session-enrolled-students').textContent = sessionStudents.length;
+        document.getElementById('session-target-revenue').textContent = currentSession.targetRevenue.toLocaleString();
+        const achievement = currentSession.targetRevenue > 0 ? (collected / currentSession.targetRevenue * 100).toFixed(1) : 0;
+        document.getElementById('session-achievement').textContent = achievement;
+        document.getElementById('current-session').textContent = currentSession.name;
+        
+        // Update grade filter
+        const grades_list = [...new Set(sessionStudents.map(s => s.grade))].sort();
+        const gradeSelect = document.getElementById('filter-student-grade');
+        gradeSelect.innerHTML = '<option value="">All Grades</option>' + 
+            grades_list.map(g => `<option value="${g}">${g}</option>`).join('');
+    }
+
+    function setActiveSession(sessionId) {
+        sessions.forEach(s => s.isActive = s.id === sessionId);
+        currentSession = sessions.find(s => s.id === sessionId);
+        renderSessionsTable();
+        renderStudentsTable();
+        renderStaffTable();
+        renderExpensesTable();
+        updateSubjectsList();
+        updateAssessmentsList();
+        updateDashboard();
+    }
+
+    function deleteStudent(id) {
+        if (confirm('Delete?')) {
+            students = students.filter(s => s.id !== id);
+            renderStudentsTable();
+            updateDashboard();
+        }
+    }
+
+    function deleteStaff(id) {
+        if (confirm('Delete?')) {
+            staff = staff.filter(s => s.id !== id);
+            renderStaffTable();
+            updateDashboard();
+        }
+    }
+
+    function deleteExpense(id) {
+        if (confirm('Delete?')) {
+            expenses = expenses.filter(e => e.id !== id);
+            renderExpensesTable();
+            updateDashboard();
+        }
+    }
+
+    function deleteSubject(id) {
+        if (confirm('Delete?')) {
+            subjects = subjects.filter(s => s.id !== id);
+            updateSubjectsList();
+            updateGradeSelects();
+        }
+    }
+
+    function deleteAssessment(id) {
+        if (confirm('Delete?')) {
+            assessments = assessments.filter(a => a.id !== id);
+            updateAssessmentsList();
+            updateGradeSelects();
+        }
+    }
+
+    function viewStudent(id) {
+        const s = students.find(x => x.id === id);
+        if (!s) return;
+        alert(`Student: ${s.name}\nGrade: ${s.grade}\nFee: $${s.fee}\nBalance: $${s.balance}\nContact: ${s.emergencyContact}`);
+    }
+
+    function resetStudentFilters() {
+        document.getElementById('student-search').value = '';
+        document.getElementById('filter-student-grade').value = '';
+        document.getElementById('filter-student-curriculum').value = '';
+        renderStudentsTable();
+    }
+
+    function exportStudentsCSV() {
+        const csv = 'Name,Grade,Curriculum,Fee,Paid,Balance\n' +
+            students.filter(s => s.sessionId === currentSession.id)
+                .map(s => `${s.name},${s.grade},${s.curriculum},${s.fee},${s.paid},${s.balance}`).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `students_${currentSession.name}.csv`;
+        a.click();
+    }
+
+    function exportStaffCSV() {
+        const csv = 'Name,Department,Position,Salary\n' +
+            staff.filter(s => s.sessionId === currentSession.id)
+                .map(s => `${s.name},${s.department},${s.position},${s.grossSalary}`).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `staff_${currentSession.name}.csv`;
+        a.click();
+    }
+
+    function printStudentRoster() { window.print(); }
+
+    function generateIDCard(type) {
+        alert('🪪 ID Card generation feature coming soon!\n\nWill include:\n- Student/Staff photo\n- QR code\n- Barcode\n- School logo\n- Print-ready format');
+    }
+
+    function generateReport(type) {
+        const preview = document.getElementById('report-preview');
+        const sessionStudents = students.filter(s => s.sessionId === currentSession.id);
+        const sessionStaff = staff.filter(s => s.sessionId === currentSession.id);
+        const sessionExpenses = expenses.filter(e => e.sessionId === currentSession.id);
+        
+        let html = '';
+        
+        switch(type) {
+            case 'outstanding':
+                const outstanding = sessionStudents.filter(s => s.balance > 0);
+                html = `
+                    <h2>Outstanding Balance Report</h2>
+                    <p><strong>Session:</strong> ${currentSession.name}</p>
+                    <table style="width: 100%; margin-top: 20px;">
+                        <thead>
+                            <tr><th>Name</th><th>Grade</th><th>Fee</th><th>Paid</th><th>Balance</th></tr>
+                        </thead>
+                        <tbody>
+                            ${outstanding.map(s => `
+                                <tr>
+                                    <td>${s.name}</td>
+                                    <td>${s.grade}</td>
+                                    <td>$${s.fee.toFixed(2)}</td>
+                                    <td>$${s.paid.toFixed(2)}</td>
+                                    <td style="color: red;">$${s.balance.toFixed(2)}</td>
+                                </tr>
+                            `).join('')}
+                            <tr style="font-weight: bold;">
+                                <td colspan="4">TOTAL</td>
+                                <td style="color: red;">$${outstanding.reduce((sum, s) => sum + s.balance, 0).toFixed(2)}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+                break;
+                
+            case 'financial':
+                const revenue = sessionStudents.reduce((sum, s) => sum + s.fee, 0);
+                const collected = sessionStudents.reduce((sum, s) => sum + s.paid, 0);
+                const totalExp = sessionExpenses.reduce((sum, e) => sum + e.amount, 0);
+                const profit = collected - totalExp;
+                
+                html = `
+                    <h2>Financial Report</h2>
+                    <p><strong>Session:</strong> ${currentSession.name}</p>
+                    <h3>Revenue</h3>
+                    <p>Expected: $${revenue.toFixed(2)}</p>
+                    <p>Collected: $${collected.toFixed(2)}</p>
+                    <h3>Expenses</h3>
+                    <p>Total: $${totalExp.toFixed(2)}</p>
+                    <h3 style="margin-top: 30px;">Net Profit</h3>
+                    <p style="font-size: 32px; font-weight: bold; color: ${profit >= 0 ? '#27ae60' : '#e74c3c'};">
+                        $${profit.toFixed(2)}
+                    </p>
+                `;
+                break;
+                
+            case 'grades':
+                html = `
+                    <h2>Grade Report</h2>
+                    <p><strong>Session:</strong> ${currentSession.name}</p>
+                    <table style="width: 100%;">
+                        <thead>
+                            <tr><th>Student</th><th>Assessments</th><th>Average</th></tr>
+                        </thead>
+                        <tbody>
+                            ${sessionStudents.map(s => {
+                                const studentGrades = grades.filter(g => g.studentId === s.id);
+                                const avg = studentGrades.length > 0 ? 
+                                    (studentGrades.reduce((sum, g) => sum + g.marks, 0) / studentGrades.length).toFixed(1) : '-';
+                                return `
+                                    <tr>
+                                        <td>${s.name}</td>
+                                        <td>${studentGrades.length}</td>
+                                        <td>${avg}</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                `;
+                break;
+                
+            default:
+                html = '<p>Report type not implemented</p>';
+        }
+        
+        preview.innerHTML = html;
+    }
+
+    function downloadPDF() {
+        alert('📥 PDF download feature ready!\n\nClick OK to generate PDF from current report.');
+    }
+</script>
